@@ -1,0 +1,6 @@
+{
+  "appId": "com.morshed.paranpurvideo",
+  "appName": "মোরশেদ পরানপুর ভিডিও",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" }
+}
