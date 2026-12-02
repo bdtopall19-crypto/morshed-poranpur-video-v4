@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050505" />
+  <title>মোরশেদ পরানপুর ভিডিও V4</title>
+</head>
+<body>
+  <div id="app">
+    <section id="authPanel" class="auth-screen">
+      <div class="auth-brand"><span class="brand-mark">▶</span><span>মোরশেদ পরানপুর ভিডিও</span><small>V4</small></div>
+      <div class="auth-card">
+        <h1>ভিডিও কমিউনিটিতে স্বাগতম</h1><p>লগইন করুন অথবা নতুন অ্যাকাউন্ট খুলুন</p>
+        <input id="email" type="email" placeholder="ইমেইল" autocomplete="email">
+        <input id="password" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" autocomplete="current-password">
+        <div class="auth-actions"><button id="loginBtn">লগইন</button><button id="signupBtn" class="secondary">নতুন অ্যাকাউন্ট</button></div>
+        <p id="authMsg" class="msg"></p>
+      </div>
+    </section>
+
+    <section id="appPanel" class="hidden app-shell">
+      <header class="feed-header">
+        <div class="feed-tabs"><button class="tab" data-tab="stem">STEM</button><button class="tab" data-tab="community">Community</button><button class="tab" data-tab="following">Following</button><button class="tab active" data-tab="forYou">For You</button></div>
+        <button class="search-btn" aria-label="Search">⌕</button>
+      </header>
+
+      <main id="homePanel" class="home-panel">
+        <div id="feed" class="feed"><p class="feed-empty">ভিডিও লোড হচ্ছে…</p></div>
+      </main>
+
+      <main id="toolsPanel" class="content-panel hidden">
+        <section class="tool-card">
+          <h2>＋ ভিডিও আপলোড</h2><p class="hint">আপনার পছন্দের ভিডিও কমিউনিটির সঙ্গে শেয়ার করুন</p>
+          <input id="videoFile" type="file" accept="video/*">
+          <input id="caption" maxlength="180" placeholder="ভিডিওর ক্যাপশন লিখুন">
+          <button id="uploadBtn" class="wide-btn">ভিডিও আপলোড করুন</button><p id="uploadMsg" class="msg"></p>
+        </section>
+        <section class="tool-card">
+          <h2>☎ বন্ধুদের সঙ্গে কল</h2><p class="hint">বন্ধুর Firebase UID দিয়ে ওয়ান-টু-ওয়ান কল করুন।</p>
+          <input id="peerUid" placeholder="বন্ধুর Firebase UID">
+          <div class="auth-actions"><button id="voiceCallBtn">☎ ভয়েস কল</button><button id="videoCallBtn" class="secondary">▣ ভিডিও কল</button></div>
+          <div id="callStatus" class="msg"></div>
+          <div class="auth-actions"><button id="answerBtn" class="secondary hidden">কল ধরুন</button><button id="hangupBtn" class="danger hidden">কল কেটে দিন</button></div>
+          <div class="videoGrid"><video id="remoteVideo" autoplay playsinline></video><video id="localVideo" autoplay muted playsinline></video></div><audio id="remoteAudio" autoplay></audio>
+        </section>
+      </main>
+
+      <main id="friendsPanel" class="content-panel hidden"><section class="tool-card"><h2>Friends</h2><p class="hint">বন্ধুর সঙ্গে যোগাযোগ করতে Upload/কল ট্যাবে গিয়ে তার UID দিয়ে কল শুরু করুন।</p><button id="friendsCallBtn" class="wide-btn">কল ও আপলোড খুলুন</button></section></main>
+      <main id="inboxPanel" class="content-panel hidden"><section class="tool-card"><h2>Inbox</h2><p class="hint">মেসেজ ইনবক্স পরবর্তী আপডেটে যুক্ত হবে।</p></section></main>
+      <main id="profilePanel" class="content-panel hidden">
+        <section class="tool-card profile-card"><div class="avatar">ম</div><h2 id="userEmail">ব্যবহারকারী</h2><p class="hint">মোরশেদ পরানপুর ভিডিও কমিউনিটি</p><p class="hint">আপনার Firebase UID</p><code id="myUid"></code><button id="copyUidBtn" class="secondary wide-btn">UID কপি</button><button id="logoutBtn" class="danger wide-btn">লগআউট</button></section>
+      </main>
+
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-page="homePanel"><span>⌂</span><small>Home</small></button>
+        <button class="nav-item" data-page="friendsPanel"><span>♧</span><small>Friends</small></button>
+        <button class="nav-upload" data-page="toolsPanel" aria-label="Upload">＋</button>
+        <button class="nav-item" data-page="inboxPanel"><span>▢</span><small>Inbox</small></button>
+        <button class="nav-item" data-page="profilePanel"><span>♙</span><small>Profile</small></button>
+      </nav>
+    </section>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
